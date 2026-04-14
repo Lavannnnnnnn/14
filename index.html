@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Birthday Story 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Inter', sans-serif;
+  overflow:hidden;
+  color:#fff;
+  background: linear-gradient(135deg, #a8d8ff, #ffc6e0);
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+}
+
+.card{
+  position:relative;
+  z-index:2;
+  width:92%;
+  max-width:720px;
+  margin:5vh auto;
+  padding:22px;
+  background:rgba(255,255,255,0.18);
+  border-radius:18px;
+  backdrop-filter:blur(14px);
+  text-align:center;
+}
+
+.title{
+  font-size:17px;
+  font-weight:500;
+  line-height:1.5;
+  margin-bottom:16px;
+}
+
+button{
+  margin:8px;
+  padding:12px 16px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.choice1{ background:#ffb6d9; color:#2b2b2b; }
+.choice2{ background:#7cc7ff; color:#1f1f1f; }
+
+.hidden{ display:none; }
+
+.answer{
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(255,255,255,0.92);
+  padding:14px 18px;
+  border-radius:14px;
+  font-size:16px;
+  color:#444;
+  z-index:9999;
+  text-align:center;
+  max-width:80%;
+}
+
+/* blinking cursor */
+.answer::after{
+  content:"|";
+  animation:blink 0.7s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0;}
+}
+
+/* fireworks */
+.firework{
+  position:fixed;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#fff;
+  animation:boom 1s ease-out forwards;
+  z-index:9999;
+}
+
+@keyframes boom{
+  0%{transform:translate(0,0) scale(1);opacity:1;}
+  100%{transform:translate(var(--x),var(--y)) scale(0);opacity:0;}
+}
+
+/* back button */
+#backBtn{
+  position:fixed;
+  bottom:18px;
+  left:18px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  cursor:pointer;
+  z-index:9999;
+  animation:glow 1.8s infinite ease-in-out;
+}
+
+@keyframes glow{
+  0%{box-shadow:0 0 0px rgba(255,255,255,0.2);}
+  50%{box-shadow:0 0 18px rgba(255,255,255,0.6);}
+  100%{box-shadow:0 0 0px rgba(255,255,255,0.2);}
+}
+
+@media(max-width:600px){
+  button{display:block;width:100%;margin:10px 0;}
+  .title{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="backBtn" onclick="goBack()">←</div>
+
+<audio id="clickSound"
+src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a5d2d3.mp3?filename=soft-click-110410.mp3"></audio>
+
+<div class="card">
+
+<div id="q1">
+<div class="title">“So… birthday boy, are we sticking with APRIL 29th or going back to your ‘January theory’? 😏🎂”</div>
+<button class="choice1" onclick="next(1,'a')">29th</button>
+<button class="choice2" onclick="next(1,'b')">January</button>
+</div>
+
+<div id="q2" class="hidden">
+<div class="title">“On your birthday… if we ever travel together, are we flying or sticking to road trips like we always imagine? 😏✈️🎂”</div>
+<button class="choice1" onclick="next(2,'a')">Flight</button>
+<button class="choice2" onclick="next(2,'b')">Road trip</button>
+</div>
+
+<div id="q3" class="hidden">
+<div class="title">“If one night ends with us under the stars on your birthday… what do you think you’ll wish for? 🌌🎂”</div>
+<button class="choice1" onclick="next(3,'a')">Wish</button>
+<button class="choice2" onclick="next(3,'b')">No wish</button>
+</div>
+
+<div id="q4" class="hidden">
+<div class="title">“If I woke you up at 12 with cake, chaos, and maybe crackers 👀🎂🎆… would you like it or fight me?”</div>
+<button class="choice1" onclick="next(4,'a')">Like it</button>
+<button class="choice2" onclick="next(4,'b')">Fight</button>
+</div>
+
+<div id="q5" class="hidden">
+<div class="title">“After we finally clear CA… what’s the first thing you want us to do together? 🎉”</div>
+<button class="choice1" onclick="next(5,'a')">Job maybe?</button>
+<button class="choice2" onclick="next(5,'b')">CFA prep?</button>
+</div>
+
+<div id="q6" class="hidden">
+<div class="title">“This year was really rough… so are we slowly bringing back your happiest version together or what? 😏💛”</div>
+<button class="choice1" onclick="next(6,'a')">Yes</button>
+<button class="choice2" onclick="next(6,'b')">No</button>
+</div>
+
+<div id="q7" class="hidden">
+<div class="title">“Agami birthday ta ki amar sathe real life-e celebrate korba naki? 💛😏”</div>
+<button class="choice1" onclick="next(7,'a')">Haa</button>
+<button class="choice2" onclick="next(7,'b')">Na</button>
+</div>
+
+<div id="q8" class="hidden">
+<div class="title">“What would your perfect birthday actually look like? 🎆”</div>
+<button class="choice1" onclick="next(8,'a')">Big chaos</button>
+<button class="choice2" onclick="next(8,'b')">Calm</button>
+</div>
+
+<div id="q9" class="hidden">
+<div class="title">“You’ve never really celebrated birthdays properly… but what about this year? 🎂💛 did you like it?”</div>
+<button class="choice1" onclick="next(9,'a')">Yes</button>
+<button class="choice2" onclick="next(9,'b')">No</button>
+</div>
+
+</div>
+
+<script>
+
+const answers={
+1:{a:"HAPPY BIRTHDAYYYY 💛🎉 finally accepting reality huh 😌", b:"January again? okay fine… I’ll note it for next year’s chaos 😭🎂"},
+2:{a:"wow birthday courage unlocked 👀", b:"Ei Path Jodi Na Shes Hoy 🎶"},
+3:{a:"pls don’t ask me to sing 😭", b:"I’ll make one for you anyway 😌💛"},
+4:{a:"AYYO I KNEW IT 😭🎉", b:"idc, I’m still doing it 😌"},
+5:{a:"NOOOO IT’S ROAD TRIP TO NEPAL 😭🚗💛", b:"Arey no we will still go 😏"},
+6:{a:"that’s my boy 🥺", b:"I’m not giving up on you 😌"},
+7:{a:"AYYODAA 😭🎉💛 ami already plan kortesi", b:"wrong answer 😏 abar vebe dekho"},
+8:{a:"with whiskey and rum 🍻", b:"with Mango Cheesecake 😌💛"},
+9:{a:"i tried my best considering distance 💛😭", b:"hm… AYYODAA 😭"}
+};
+
+let history=[];
+let currentQ=1;
+let sound=document.getElementById("clickSound");
+
+function playSound(){
+sound.currentTime=0;
+sound.play().catch(()=>{});
+}
+
+/* typing effect */
+function typeText(text,el,i=0){
+if(i<text.length){
+el.innerHTML+=text.charAt(i);
+setTimeout(()=>typeText(text,el,i+1),25);
+}
+}
+
+/* NEXT */
+function next(q,c){
+playSound();
+
+history.push(q);
+document.getElementById("q"+q).classList.add("hidden");
+
+let a=document.createElement("div");
+a.className="answer";
+a.innerHTML="";
+document.body.appendChild(a);
+
+typeText(answers[q][c],a);
+
+setTimeout(()=>{
+a.remove();
+let n=document.getElementById("q"+(q+1));
+if(n){
+currentQ=q+1;
+n.classList.remove("hidden");
+}else{
+boom();
+alert("🎂 HAPPY BIRTHDAY ARPAN ❤️");
+}
+},answers[q][c].length*25+500);
+}
+
+/* BACK */
+function goBack(){
+if(history.length===0)return;
+
+playSound();
+
+let cur=currentQ;
+let prev=cur-1;
+
+document.getElementById("q"+cur).classList.add("hidden");
+
+if(prev>=1){
+document.getElementById("q"+prev).classList.remove("hidden");
+currentQ=prev;
+}
+
+history.pop();
+}
+
+/* swipe */
+let startX=0;
+
+document.addEventListener("touchstart",e=>{
+startX=e.touches[0].clientX;
+});
+
+document.addEventListener("touchend",e=>{
+let diff=e.changedTouches[0].clientX-startX;
+
+if(Math.abs(diff)>50){
+if(diff<0){
+document.querySelector("#q"+currentQ+" .choice1").click();
+}else{
+goBack();
+}
+}
+});
+
+/* fireworks */
+function boom(){
+for(let i=0;i<80;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left="50%";
+f.style.top="50%";
+f.style.setProperty("--x",(Math.random()*700-350)+"px");
+f.style.setProperty("--y",(Math.random()*700-350)+"px");
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+</script>
+
+</body>
+</html>
